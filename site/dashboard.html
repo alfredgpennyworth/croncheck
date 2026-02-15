@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — CronCheck</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="/dashboard.html" class="logo"><span class="logo-icon">⏱️</span><span class="logo-text">CronCheck</span></a>
+      <div class="nav-links">
+        <a href="/dashboard.html" class="active">Monitors</a>
+        <a href="#" onclick="showSection('channels')">Alerts</a>
+        <a href="#" onclick="showSection('keys')">API Keys</a>
+        <span id="user-email" style="color:var(--text-dim);font-size:13px"></span>
+        <a href="#" onclick="logout()" class="btn btn-ghost" style="font-size:13px">Sign out</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" style="padding-top:32px;padding-bottom:64px">
+    <!-- Stats -->
+    <div class="stats-row" id="stats-row">
+      <div class="stat"><div class="stat-value" id="stat-total">-</div><div class="stat-label">Monitors</div></div>
+      <div class="stat"><div class="stat-value up" id="stat-healthy">-</div><div class="stat-label">Healthy</div></div>
+      <div class="stat"><div class="stat-value warning" id="stat-missed">-</div><div class="stat-label">Missed</div></div>
+      <div class="stat"><div class="stat-value danger" id="stat-down">-</div><div class="stat-label">Down</div></div>
+    </div>
+
+    <!-- Monitors Section -->
+    <div id="section-monitors">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+        <h2 style="font-size:20px">Monitors</h2>
+        <button class="btn btn-primary" onclick="showCreateModal()">+ New Monitor</button>
+      </div>
+      <div id="monitors-list" class="monitors-list">
+        <div class="empty-state">Loading...</div>
+      </div>
+    </div>
+
+    <!-- Channels Section (hidden) -->
+    <div id="section-channels" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+        <h2 style="font-size:20px">Alert Channels</h2>
+        <button class="btn btn-primary" onclick="showChannelModal()">+ Add Channel</button>
+      </div>
+      <div id="channels-list" class="monitors-list"></div>
+    </div>
+
+    <!-- Keys Section (hidden) -->
+    <div id="section-keys" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+        <h2 style="font-size:20px">API Keys</h2>
+        <button class="btn btn-primary" onclick="createKey()">+ Generate Key</button>
+      </div>
+      <div id="keys-list" class="monitors-list"></div>
+    </div>
+  </main>
+
+  <!-- Create Monitor Modal -->
+  <div class="modal-overlay" id="create-modal" style="display:none">
+    <div class="modal">
+      <h3>New Monitor</h3>
+      <form id="create-form">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" id="m-name" placeholder="db-backup" required>
+        </div>
+        <div class="form-group">
+          <label>Expected interval (seconds)</label>
+          <input type="number" id="m-interval" placeholder="3600" required>
+          <small style="color:var(--text-dim)">How often should this job run? e.g., 3600 = every hour</small>
+        </div>
+        <div class="form-group">
+          <label>Grace period (seconds)</label>
+          <input type="number" id="m-grace" value="300" required>
+          <small style="color:var(--text-dim)">Extra time before alerting. Default: 5 minutes.</small>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:20px">
+          <button type="submit" class="btn btn-primary">Create</button>
+          <button type="button" class="btn btn-ghost" onclick="hideModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Channel Modal -->
+  <div class="modal-overlay" id="channel-modal" style="display:none">
+    <div class="modal">
+      <h3>Add Alert Channel</h3>
+      <form id="channel-form">
+        <div class="form-group">
+          <label>Type</label>
+          <select id="ch-type" style="width:100%;padding:12px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);color:var(--text)">
+            <option value="email">Email</option>
+            <option value="webhook">Webhook</option>
+            <option value="slack">Slack</option>
+            <option value="discord">Discord</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" id="ch-name" placeholder="My Slack">
+        </div>
+        <div class="form-group" id="ch-email-group">
+          <label>Email address</label>
+          <input type="email" id="ch-email" placeholder="alerts@company.com">
+        </div>
+        <div class="form-group" id="ch-url-group" style="display:none">
+          <label>URL</label>
+          <input type="url" id="ch-url" placeholder="https://hooks.slack.com/...">
+        </div>
+        <div style="display:flex;gap:12px;margin-top:20px">
+          <button type="submit" class="btn btn-primary">Add</button>
+          <button type="button" class="btn btn-ghost" onclick="document.getElementById('channel-modal').style.display='none'">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in — CronCheck</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .auth-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 48px; max-width: 420px; width: 100%; }
+    .auth-card h1 { font-size: 24px; margin-bottom: 8px; }
+    .auth-card .sub { color: var(--text-muted); margin-bottom: 32px; font-size: 14px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; color: var(--text-muted); }
+    .form-group input {
+      width: 100%; padding: 12px 14px; background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius); color: var(--text); font-size: 14px; outline: none; transition: border-color 0.15s;
+    }
+    .form-group input:focus { border-color: var(--primary); }
+    .success-msg { background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.2); padding: 16px; border-radius: var(--radius); color: var(--primary); font-size: 14px; text-align: center; display: none; }
+    .error-msg { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2); padding: 16px; border-radius: var(--radius); color: var(--danger); font-size: 14px; text-align: center; display: none; }
+  </style>
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <a href="/" class="logo" style="margin-bottom:24px;display:flex;">
+        <span class="logo-icon">⏱️</span>
+        <span class="logo-text">CronCheck</span>
+      </a>
+      <h1>Sign in</h1>
+      <p class="sub">We'll send you a magic link to sign in. No password needed.</p>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="submit-btn">Send magic link</button>
+      </form>
+      <div class="success-msg" id="success">✓ Check your email! We sent you a sign-in link.</div>
+      <div class="error-msg" id="error"></div>
+    </div>
+  </div>
+  <script>
+    const API = window.location.hostname === 'localhost' ? 'http://localhost:8787' : 'https://api.croncheck.dev';
+
+    // Check if we have a token in URL (magic link callback)
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get('token');
+    if (token) {
+      fetch(`${API}/api/auth/verify?token=${token}`)
+        .then(r => r.json())
+        .then(data => {
+          if (data.token) {
+            localStorage.setItem('croncheck_token', data.token);
+            window.location.href = '/dashboard.html';
+          } else {
+            document.getElementById('error').textContent = data.error || 'Invalid or expired link.';
+            document.getElementById('error').style.display = 'block';
+          }
+        })
+        .catch(() => {
+          document.getElementById('error').textContent = 'Something went wrong.';
+          document.getElementById('error').style.display = 'block';
+        });
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const btn = document.getElementById('submit-btn');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(`${API}/api/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+        const data = await res.json();
+        if (data.ok) {
+          document.getElementById('login-form').style.display = 'none';
+          document.getElementById('success').style.display = 'block';
+        } else {
+          document.getElementById('error').textContent = data.error || 'Failed to send email.';
+          document.getElementById('error').style.display = 'block';
+        }
+      } catch {
+        document.getElementById('error').textContent = 'Network error.';
+        document.getElementById('error').style.display = 'block';
+      }
+
+      btn.textContent = 'Send magic link';
+      btn.disabled = false;
+    });
+  </script>
+</body>
+</html>

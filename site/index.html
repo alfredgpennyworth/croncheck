@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CronCheck — Cron Job Monitoring for Developers</title>
+  <meta name="description" content="Know when your cron jobs fail. Simple ping-based monitoring with instant alerts. Free for up to 5 monitors.">
+  <meta property="og:title" content="CronCheck — Cron Job Monitoring">
+  <meta property="og:description" content="Know when your cron jobs fail. Ping-based monitoring with instant alerts.">
+  <meta property="og:url" content="https://croncheck.dev">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏱️</text></svg>">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="/" class="logo">
+        <span class="logo-icon">⏱️</span>
+        <span class="logo-text">CronCheck</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="https://github.com/alfredgpennyworth/croncheck" target="_blank">GitHub</a>
+        <a href="/login.html" class="btn btn-ghost">Sign in</a>
+        <a href="/login.html" class="btn btn-primary">Get Started Free</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="badge">Free for up to 5 monitors</div>
+      <h1>Know when your<br><span class="gradient-text">cron jobs fail</span></h1>
+      <p class="hero-sub">Simple ping-based monitoring with instant alerts.<br>Add one line to your crontab. We'll tell you when it stops.</p>
+      <div class="hero-code">
+        <div class="code-header">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="code-title">crontab -e</span>
+        </div>
+        <pre><code><span class="comment"># Before</span>
+0 * * * * /usr/bin/backup.sh
+
+<span class="comment"># After — just add the curl</span>
+0 * * * * /usr/bin/backup.sh && curl -fsS https://api.croncheck.dev/api/ping/my-backup?key=ck_xxx</code></pre>
+      </div>
+      <div class="hero-actions">
+        <a href="/login.html" class="btn btn-primary btn-lg">Start Monitoring — Free</a>
+        <a href="#how-it-works" class="btn btn-ghost btn-lg">How it works →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Status bar -->
+  <section class="status-bar">
+    <div class="container">
+      <div class="status-grid">
+        <div class="status-item">
+          <div class="status-dot up"></div>
+          <span>db-backup</span>
+          <span class="status-time">2m ago</span>
+        </div>
+        <div class="status-item">
+          <div class="status-dot up"></div>
+          <span>email-queue</span>
+          <span class="status-time">30s ago</span>
+        </div>
+        <div class="status-item">
+          <div class="status-dot down"></div>
+          <span>ssl-renewal</span>
+          <span class="status-time">3h overdue</span>
+        </div>
+        <div class="status-item">
+          <div class="status-dot up"></div>
+          <span>analytics-etl</span>
+          <span class="status-time">12m ago</span>
+        </div>
+        <div class="status-item">
+          <div class="status-dot up"></div>
+          <span>log-rotation</span>
+          <span class="status-time">1h ago</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how-it-works" class="section">
+    <div class="container">
+      <h2 class="section-title">Three steps. That's it.</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Create a monitor</h3>
+          <p>Name it, set the expected interval, and get a unique ping URL.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Add the ping</h3>
+          <p>Append a curl to your cron job, script, or CI pipeline. One line.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Get alerted</h3>
+          <p>If a ping doesn't arrive on time, we notify you via email, Slack, Discord, or webhook.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="section section-dark">
+    <div class="container">
+      <h2 class="section-title">Built for developers</h2>
+      <div class="features-grid">
+        <div class="feature">
+          <div class="feature-icon">🏓</div>
+          <h3>Ping monitoring</h3>
+          <p>HTTP GET or POST. Include duration, exit code, and messages. Works from anywhere.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">⏰</div>
+          <h3>Heartbeat mode</h3>
+          <p>Expect a ping every N minutes. Configurable grace period. Alert on silence.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🔔</div>
+          <h3>Multi-channel alerts</h3>
+          <p>Email, Slack, Discord, and custom webhooks. Escalation with backoff — no alert storms.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">📊</div>
+          <h3>Dashboard</h3>
+          <p>See all your monitors at a glance. Ping history, uptime, duration tracking.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🔑</div>
+          <h3>API-first</h3>
+          <p>Full REST API. Manage monitors, keys, and channels programmatically.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">⚡</div>
+          <h3>Edge-powered</h3>
+          <p>Runs on Cloudflare's global network. Sub-50ms ping ingestion worldwide.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🖥️</div>
+          <h3>CLI tool</h3>
+          <p><code>croncheck ping my-backup</code> — use it in scripts, pipelines, or your terminal.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🛡️</div>
+          <h3>Smart escalation</h3>
+          <p>Missed → Down → exponential backoff. Recovery alerts when things come back.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Code examples -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Works everywhere</h2>
+      <div class="code-examples">
+        <div class="code-example">
+          <h4>Crontab</h4>
+          <pre><code>*/5 * * * * /path/to/job.sh && curl -fsS https://api.croncheck.dev/api/ping/my-job?key=ck_xxx</code></pre>
+        </div>
+        <div class="code-example">
+          <h4>Shell script</h4>
+          <pre><code>#!/bin/bash
+start=$(date +%s%N)
+/usr/bin/backup.sh
+duration=$(( ($(date +%s%N) - start) / 1000000 ))
+curl -fsS -X POST https://api.croncheck.dev/api/ping/backup \
+  -H "X-Api-Key: ck_xxx" \
+  -d "{\"duration_ms\": $duration, \"exit_code\": $?}"</code></pre>
+        </div>
+        <div class="code-example">
+          <h4>CLI</h4>
+          <pre><code>$ croncheck ping my-backup
+✓ Pinged my-backup (status: up)
+
+$ croncheck status
+NAME           STATUS   LAST PING    INTERVAL
+db-backup      ✓ up     2m ago       1h
+email-queue    ✓ up     30s ago      5m
+ssl-renewal    ✗ down   3h ago       24h</code></pre>
+        </div>
+        <div class="code-example">
+          <h4>GitHub Actions</h4>
+          <pre><code>- name: Notify CronCheck
+  if: always()
+  run: |
+    curl -fsS -X POST https://api.croncheck.dev/api/ping/deploy \
+      -H "X-Api-Key: ${{ secrets.CRONCHECK_KEY }}" \
+      -d '{"exit_code": ${{ job.status == 'success' && 0 || 1 }}}'</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="section section-dark">
+    <div class="container">
+      <h2 class="section-title">Simple pricing</h2>
+      <p class="section-sub">Start free. Upgrade when you need more.</p>
+      <div class="pricing-grid">
+        <div class="plan">
+          <h3>Free</h3>
+          <div class="price">$0<span>/mo</span></div>
+          <ul>
+            <li>5 monitors</li>
+            <li>1 alert channel</li>
+            <li>7 day history</li>
+            <li>Email alerts</li>
+            <li>1 minute checks</li>
+          </ul>
+          <a href="/login.html" class="btn btn-ghost btn-block">Get Started</a>
+        </div>
+        <div class="plan plan-featured">
+          <div class="plan-badge">Popular</div>
+          <h3>Pro</h3>
+          <div class="price">$9<span>/mo</span></div>
+          <ul>
+            <li>50 monitors</li>
+            <li>10 alert channels</li>
+            <li>90 day history</li>
+            <li>Slack & Discord</li>
+            <li>Custom webhooks</li>
+            <li>Duration tracking</li>
+          </ul>
+          <a href="/login.html" class="btn btn-primary btn-block">Start Pro Trial</a>
+        </div>
+        <div class="plan">
+          <h3>Team</h3>
+          <div class="price">$29<span>/mo</span></div>
+          <ul>
+            <li>200 monitors</li>
+            <li>50 alert channels</li>
+            <li>1 year history</li>
+            <li>Team members</li>
+            <li>Priority support</li>
+            <li>API access</li>
+          </ul>
+          <a href="/login.html" class="btn btn-ghost btn-block">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta">
+    <div class="container">
+      <h2>Stop finding out your cron jobs broke<br>from angry users.</h2>
+      <p>Set up monitoring in 30 seconds. Free forever for small projects.</p>
+      <a href="/login.html" class="btn btn-primary btn-lg">Start Monitoring — Free</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-icon">⏱️</span> CronCheck
+        <p>Cron job monitoring for developers.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Product</h4>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="/dashboard.html">Dashboard</a>
+        </div>
+        <div>
+          <h4>Developers</h4>
+          <a href="https://github.com/alfredgpennyworth/croncheck">GitHub</a>
+          <a href="#">API Docs</a>
+          <a href="#">CLI</a>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 CronCheck. Built with Cloudflare Workers.</p>
+    </div>
+  </footer>
+</body>
+</html>

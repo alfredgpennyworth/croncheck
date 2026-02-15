@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Verifying...</title><link rel="stylesheet" href="/css/style.css">
+<style>.auth-page{min-height:100vh;display:flex;align-items:center;justify-content:center}.auth-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:48px;max-width:420px;width:100%;text-align:center}.spinner{border:3px solid var(--border);border-top:3px solid var(--primary);border-radius:50%;width:36px;height:36px;animation:spin .8s linear infinite;margin:0 auto 20px}@keyframes spin{to{transform:rotate(360deg)}}</style></head><body>
+<div class="auth-page"><div class="auth-card"><div class="spinner" id="s"></div><p id="msg" style="color:var(--text-muted)">Verifying...</p></div></div>
+<script>
+const API=location.hostname==='localhost'?'http://localhost:8787':'https://api.croncheck.dev';
+const t=new URLSearchParams(location.search).get('token');
+if(!t){document.getElementById('s').style.display='none';document.getElementById('msg').textContent='No token.';}
+else{fetch(API+'/api/auth/verify?token='+t).then(r=>r.json()).then(d=>{if(d.token){localStorage.setItem('croncheck_token',d.token);location.href='/dashboard.html';}else throw new Error(d.error||'Invalid')}).catch(e=>{document.getElementById('s').style.display='none';document.getElementById('msg').textContent=e.message;document.getElementById('msg').style.color='var(--danger)';})}
+</script></body></html>

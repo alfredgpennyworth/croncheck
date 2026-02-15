@@ -1,0 +1,20 @@
+name = "croncheck-api"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[triggers]
+crons = ["* * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "croncheck"
+database_id = "PLACEHOLDER"
+
+[vars]
+APP_URL = "https://croncheck.dev"
+API_URL = "https://api.croncheck.dev"
+
+# Set these as secrets:
+# wrangler secret put RESEND_API_KEY
+# wrangler secret put JWT_SECRET

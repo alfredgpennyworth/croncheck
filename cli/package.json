@@ -1,0 +1,20 @@
+{
+  "name": "@agentictools/croncheck",
+  "version": "0.1.0",
+  "description": "CLI for CronCheck — cron job monitoring for developers",
+  "bin": { "croncheck": "dist/index.js" },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alfredgpennyworth/croncheck"
+  },
+  "keywords": ["cron", "monitoring", "alerts", "devops", "cli"],
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "@types/node": "^22.0.0"
+  }
+}
