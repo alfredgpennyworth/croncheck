@@ -9,7 +9,7 @@ crons = ["* * * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "croncheck"
-database_id = "PLACEHOLDER"
+database_id = "2e0793de-0152-40c8-88c8-31b68cd04a39"
 
 [vars]
 APP_URL = "https://croncheck.dev"
